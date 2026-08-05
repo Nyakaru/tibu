@@ -1,0 +1,36 @@
+import { IApplication } from '../declarations';
+import users from './users/users.service';
+import auth from './auth/auth.service';
+import uploads from './uploads/uploads.service';
+import permissions from './permissions/permissions.service';
+import organisations from './organisations/organisations.service';
+import branches from './branches/branches.service';
+import patientRegistrations from './patient/registrations/registrations.service';
+import encounter from './encounter/encounter.service';
+import patientTriage from './patient/triage/triage.service';
+import complaints from './complaints/complaints.service';
+import symptoms from './symptoms/symptoms.service';
+import patientReviewSystems from './patient/review-systems/review-systems.service';
+import medicalHistory from './medical-history/medical-history.service';
+import examinationSystems from './examination-systems/examination-systems.service';
+import patientExaminationSystems from './patient/patient-examination-systems/patient-examination-systems.service';
+import patientGenaralExamination from './patient/patient-genaral-examination/patient-genaral-examination.service';
+
+export default (app: IApplication) => {
+	app.configure(users);
+	app.configure(auth);
+	app.configure(uploads);
+	app.configure(permissions);
+	app.configure(organisations);
+	app.configure(branches);
+	app.configure(patientRegistrations);
+	app.configure(encounter);
+	app.configure(patientTriage);
+	app.configure(complaints);
+	app.configure(symptoms);
+	app.configure(patientReviewSystems);
+	app.configure(medicalHistory);
+	app.configure(examinationSystems);
+	app.configure(patientExaminationSystems);
+	app.configure(patientGenaralExamination);
+};

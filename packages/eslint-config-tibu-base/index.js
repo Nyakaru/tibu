@@ -1,0 +1,136 @@
+module.exports = {
+	parser: '@typescript-eslint/parser',
+	parserOptions: {
+		sourceType: 'module',
+	},
+	extends: [
+		'turbo',
+		'airbnb-base',
+		'eslint:recommended',
+		'plugin:@typescript-eslint/eslint-recommended',
+		'plugin:@typescript-eslint/recommended',
+		'plugin:import/recommended',
+		// Prettier always need to be the last extend
+		'plugin:prettier/recommended',
+	],
+	env: {
+		node: true,
+	},
+	overrides: [
+		{
+			files: ['**/__tests__/**/*'],
+			env: {
+				jest: true,
+			},
+		},
+	],
+	rules: {
+		// '@typescript-eslint/ban-ts-comment': 'warn',
+		'@typescript-eslint/explicit-function-return-type': 'off',
+		'@typescript-eslint/explicit-member-accessibility': 'off',
+		'@typescript-eslint/explicit-module-boundary-types': 'off',
+		'@typescript-eslint/interface-name-prefix': 'off',
+		'@typescript-eslint/no-duplicate-imports': 'warn',
+		'@typescript-eslint/no-empty-interface': 'warn',
+		'@typescript-eslint/no-redeclare': 'error',
+		'@typescript-eslint/no-shadow': 'error',
+		// '@typescript-eslint/no-unused-vars': 'warn',
+		// '@typescript-eslint/no-use-before-define': 'warn',
+		'@typescript-eslint/no-var-requires': 'off',
+		'@typescript-eslint/naming-convention': [
+			'warn',
+			{
+				selector: 'variable',
+				format: ['camelCase', 'PascalCase', 'UPPER_CASE', 'snake_case'],
+			},
+			{ selector: 'variableLike', format: ['camelCase'] },
+			{
+				selector: 'enumMember',
+				format: ['PascalCase', 'snake_case', 'UPPER_CASE'],
+			},
+			{
+				selector: 'parameter',
+				format: ['camelCase', 'PascalCase'],
+				leadingUnderscore: 'allow',
+			},
+			{
+				selector: 'typeLike',
+				format: ['PascalCase'],
+				prefix: ['I'],
+			},
+			{
+				selector: 'typeAlias',
+				format: ['PascalCase'],
+				prefix: ['T'],
+			},
+			{
+				selector: 'interface',
+				format: ['PascalCase'],
+				prefix: ['I', 'ServiceTypes'],
+			},
+			{
+				selector: 'typeParameter',
+				format: ['PascalCase'],
+				prefix: ['T'],
+			},
+			{
+				selector: 'class',
+				format: ['PascalCase'],
+			},
+		],
+		'import/no-cycle': 'off',
+		'import/no-unresolved': 'off',
+		'import/prefer-default-export': 'off',
+		'import/extensions': [
+			'off',
+			'ignorePackages',
+			{
+				js: 'never',
+				ts: 'never',
+			},
+		],
+		'prettier/prettier': 'error',
+		// 'turbo/no-undeclared-env-vars': 'warn',
+		camelcase: 'off',
+		// 'class-methods-use-this': 'warn',
+		// 'consistent-return': 'warn',
+		'lines-between-class-members': 'off',
+		'linebreak-style': ['error', 'unix'],
+		// 'no-console': 'warn',
+		'no-multi-spaces': 'error',
+		// 'no-nested-ternary': 'warn',
+		// 'no-param-reassign': 'warn',
+		'no-shadow': 'off', // note you must disable the base rule as it can report incorrect errors, use @typescript-eslint/no-shadow above
+		'no-underscore-dangle': 'off',
+		// 'no-use-before-define': 'warn',
+		'no-useless-escape': 'off',
+		'object-shorthand': 'warn',
+		'padding-line-between-statements': [
+			'error',
+			{ blankLine: 'always', prev: '*', next: 'return' },
+			{
+				blankLine: 'always',
+				prev: ['const', 'let', 'var'],
+				next: '*',
+			},
+			{
+				blankLine: 'any',
+				prev: ['const', 'let', 'var'],
+				next: ['const', 'let', 'var'],
+			},
+		],
+		// Disable rules
+		'@typescript-eslint/ban-ts-comment': 'warn',
+		'@typescript-eslint/no-explicit-any': 'warn',
+		'@typescript-eslint/no-unused-vars': 'warn',
+		'@typescript-eslint/no-use-before-define': 'warn',
+		'class-methods-use-this': 'warn',
+		'consistent-return': 'warn',
+		'func-names': 'warn',
+		'no-console': 'warn',
+		'no-nested-ternary': 'warn',
+		'no-param-reassign': 'warn',
+		'no-use-before-define': 'warn',
+		'turbo/no-undeclared-env-vars': 'warn',
+	},
+};

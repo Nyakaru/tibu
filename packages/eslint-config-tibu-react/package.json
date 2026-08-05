@@ -1,0 +1,25 @@
+{
+  "name": "eslint-config-tibu-react",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+		"eslint": "^8.22.0",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-tibu-base": "*",
+		"eslint-config-prettier": "^8.5.0",
+		"eslint-plugin-babel": "^5.3.1",
+		"eslint-plugin-import": "^2.26.0",
+		"eslint-plugin-jsx-a11y": "^6.6.0",
+		"eslint-plugin-node": "^11.1.0",
+		"eslint-plugin-prettier": "^4.2.1",
+		"eslint-plugin-promise": "^6.0.0",
+		"eslint-plugin-react": "^7.30.1",
+		"eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-turbo": "^1.8.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

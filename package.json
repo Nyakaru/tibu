@@ -1,0 +1,40 @@
+{
+	"name": "tibu-app",
+	"version": "0.0.0",
+	"private": true,
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"scripts": {
+		"migrate": "turbo run migrate",
+		"seed": "turbo run seed",
+		"build": "turbo run build",
+		"dev": "turbo run dev --parallel",
+		"compile": "turbo run compile",
+		"lint": "turbo run lint --no-cache --force",
+		"lint-config": "turbo run lint-config --no-cache --force",
+		"format": "prettier --write \"**/*.{ts,tsx,md}\"",
+		"prepare": "husky install",
+		"build:backend": "turbo run build --filter=tibu-api",
+		"heroku-postbuild": "yarn run prod-backend",
+		"prod-backend": "yarn run build:backend"
+	},
+	"devDependencies": {
+		"@commitlint/cli": "^17.0.3",
+		"@commitlint/config-conventional": "^17.0.3",
+		"@commitlint/lint": "^9.1.2",
+		"commitlint": "^17.0.3",
+		"commitlint-plugin-function-rules": "^1.7.1",
+		"husky": "^8.0.1",
+		"lint-staged": "^13.0.3",
+		"turbo": "latest"
+	},
+	"dependencies": {
+		"patch-package": "^6.4.7"
+	},
+	"packageManager": "yarn@1.22.19",
+	"lint-staged": {
+		"*.{js,ts,tsx}": "eslint"
+	}
+}

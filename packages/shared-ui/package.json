@@ -1,0 +1,42 @@
+{
+  "name": "shared-ui",
+  "description": "Tibu component library",
+  "version": "0.0.1",
+  "main": "./src/index.tsx",
+  "module": "./lib/index.mjs",
+  "types": "./src/index.tsx",
+  "source": "./src/index.tsx",
+  "files": [
+    "lib/**"
+  ],
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "clean": "shx rm -rf lib",
+    "compile": "tsc",
+    "build": "yarn clean && yarn compile",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" --config ./.eslintrc.js",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "lint-config": "eslint --print-config ./.eslintrc.js"
+  },
+  "lint-staged": {
+    "src/**/*.{ts,tsx}": "eslint --fix --config ./.eslintrc.js"
+  },
+  "devDependencies": {
+    "@types/react": "^17.0.37",
+    "@types/react-datepicker": "^4.11.2",
+    "@types/react-dom": "^17.0.11",
+    "eslint": "^7.32.0",
+    "react": "^18.2.0",
+    "react-datepicker": "^4.13.0",
+    "eslint-config-tibu-next": "*",
+    "tsconfig": "*",
+    "typescript": "^4.5.2"
+  },
+  "dependencies": {
+    "react-number-format": "^5.2.2",
+    "typescript": "^4.5.2",
+    "react-datepicker": "^4.13.0",
+    "husky": "^8.0.1"
+  }
+}

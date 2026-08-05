@@ -1,0 +1,6 @@
+{
+	"authentication": {
+		"secret": "AUTH_SECRET"
+	},
+	"postgres": "DATABASE_URL"
+}

@@ -1,0 +1,32 @@
+{
+	"$schema": "https://turbo.build/schema.json",
+	"pipeline": {
+		"build": {
+			"dependsOn": [
+				"^build"
+			],
+			"outputs": [
+				"lib/**",
+				"dist/**",
+				".next/**"
+			]
+		},
+		"lint": {},
+		"lint-config": {},
+		"dev": {
+			"cache": false
+		},
+		"start": {
+			"dependsOn": [
+				"build"
+			]
+		},
+		"compile": {
+			"outputs": [
+				"lib/**",
+				"dist/**",
+				".next/**"
+			]
+		}
+	}
+}

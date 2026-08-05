@@ -1,0 +1,30 @@
+#! /usr/bin/env bash
+
+set -o errexit   # abort on nonzero exitstatus
+set -o nounset   # abort on unbound variable
+set -o pipefail  # don't hide errors within pipes
+
+if [ $# != 2 ]; then
+    printf "Usage: ${0} pull-request-base-sha pull-request-head-sha\n"
+    exit 1
+fi
+
+# Get the new or changed files between the different commit shas that match the extension .ts or .tsx
+CHANGEDFILES=$(git diff --name-only --diff-filter=d $(git merge-base ${1} ${2}) | grep -E '[^\/\.]+\.tsx?$') || true
+
+if [ -z "${CHANGEDFILES}" ]
+then
+    printf "Changed files dont match regex .ts|.tsx\nLinting not needed\n"
+    exit  0
+fi
+
+printf "Files to be linted\n${CHANGEDFILES}\n"
+
+# Create a list of the changed files
+readarray -t CHANGEDFILESLIST <<< "${CHANGEDFILES}"
+
+# Run linting on the listed files
+for file in ${CHANGEDFILESLIST[@]}
+do
+    npx eslint "${file}"
+done

@@ -1,0 +1,43 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# misc
+.DS_Store
+*.pem
+
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# testing
+coverage
+
+# compiled output
+.next/
+out/
+build/
+lib/
+dist/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+tsconfig.tsbuildinfo
+
+# env files
+.env
+.env*.local
+.env.development
+.env.production
+.env.staging
+
+# tools
+.turbo
+.storybook
+.cache
+
+# vscode
+.vscode
+apps/admin/src/components/ManagePatients/Registration/component/SubTitle.tsx

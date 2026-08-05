@@ -1,0 +1,33 @@
+name: PR lint CI
+
+on:
+    pull_request:
+        branches:
+            - main
+            - develop
+jobs:
+    lint_pr:
+        name: Lint PR changes
+        timeout-minutes: 15
+        runs-on: ubuntu-latest
+        if: ${{ github.event_name == 'pull_request' }}
+        steps:
+            - name: checkout
+              uses: actions/checkout@v3
+              with: 
+                  fetch-depth: 0
+
+            - name: Use Node.js 18
+              uses: actions/setup-node@v3
+              with:
+                  node-version: '18'
+                  cache: 'yarn'
+
+            - name: Install dependencies
+              run: yarn install
+
+            - name: Compile Typescript
+              run: yarn compile
+
+            - name: Lint changed files in PR
+              run: bash lint-pr ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }}

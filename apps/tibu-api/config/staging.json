@@ -1,0 +1,44 @@
+{
+	"apiUrl": "http://localhost:3030",
+	"ui": "http://localhost:3000",
+	"websocketPath": "",
+	"port": 3030,
+	"public": "../public/",
+	"uploads": "../uploads/",
+	"fonts": "../fonts/",
+	"aws": {
+		"endpoint": "",
+		"bucket": "",
+		"accessKeyId": "",
+		"secretAccessKey": ""
+	},
+	"paginate": {
+		"default": 10,
+		"max": 400
+	},
+	"brand": {
+		"name": "Tibu",
+		"logo": "https",
+		"link": "tibu.com"
+	},
+	"ts": true,
+	"authentication": {
+		"entity": "user",
+		"service": "users",
+		"authStrategies": ["jwt", "local"],
+		"jwtOptions": {
+			"header": {
+				"typ": "access"
+			},
+			"audience": "",
+			"issuer": "feathers",
+			"algorithm": "HS256",
+			"expiresIn": "1d"
+		},
+		"local": {
+			"usernameField": "email",
+			"passwordField": "password"
+		}
+	},
+	"postgres": "postgres://postgres:test@localhost:5432/tibu"
+}

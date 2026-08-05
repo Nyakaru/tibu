@@ -1,0 +1,39 @@
+{
+  "name": "shared-utils",
+  "description": "shared utilities",
+  "version": "0.0.1",
+  "license": "UNLICENSED",
+  "private": true,
+  "sideEffects": false,
+  "main": "./lib/index.js",
+  "module": "./lib/index.mjs",
+  "types": "./src/index.ts",
+  "source": "./src/index.ts",
+  "files": [
+    "lib/**"
+  ],
+  "scripts": {
+    "build": "yarn clean && yarn compile",
+    "compile": "tsc",
+    "clean": "shx rm -rf lib",
+    "lint": "eslint \"src/**/*.ts\" --config ./.eslintrc.js",
+    "lint-config": "eslint --print-config ./.eslintrc.js",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "test": "jest"
+  },
+  "lint-staged": {
+    "src/**/*.ts": "eslint --fix --config ./.eslintrc.js"
+  },
+  "devDependencies": {
+    "@types/jest": "^26.0.22",
+    "eslint-config-tibu-base": "*",
+    "tsconfig": "*",
+    "typescript": "^4.8.3",
+    "husky": "^8.0.1"
+  },
+  "dependencies": {
+    "date-fns": "^2.30.0",
+    "numeral": "^2.0.6",
+    "shx": "^0.3.3"
+  }
+}

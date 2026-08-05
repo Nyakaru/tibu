@@ -1,0 +1,5 @@
+#!/bin/bash
+
+. "$(dirname "$0")/_/husky.sh"
+
+printf "Compiling apps and packages ...\n\n" && yarn compile && printf "\nLinting staged changes ...\n\n" && npx lint-staged

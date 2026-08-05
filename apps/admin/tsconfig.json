@@ -1,0 +1,39 @@
+{
+	"compilerOptions": {
+		"target": "es5",
+		"lib": [
+			"dom",
+			"es5",
+			"es2015.collection",
+			"es2015.iterable",
+			"dom.iterable",
+			"esnext",
+			"webworker"
+		],
+		"types": ["googlemaps", "workbox-window"],
+		"importHelpers": true,
+		"downlevelIteration": true,
+		"allowJs": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"useUnknownInCatchVariables": false,
+		"forceConsistentCasingInFileNames": true,
+		"noEmit": true,
+		"esModuleInterop": true,
+		"module": "esnext",
+		"moduleResolution": "node",
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"jsx": "preserve",
+		"baseUrl": ".",
+		"paths": {
+			"@components/*": ["./src/components/*"],
+			"@stores/*": ["./src/logic/store/stores/*"],
+			"@logic/*": ["./src/logic/*"],
+			"@app/*": ["./src/*"]
+		},
+		"incremental": true
+	},
+	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+	"exclude": ["node_modules"]
+}
